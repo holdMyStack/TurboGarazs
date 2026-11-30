@@ -1,0 +1,74 @@
+<Window x:Class="TurboGarazs.MuhelyWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Szerelőműhely" Width="460" Height="320"
+        Background="#F1F5F9" WindowStartupLocation="CenterOwner"
+        FontFamily="Segoe UI">
+    <Grid Margin="24">
+        <!-- 5. feladat: készíts műhely-felületet egyszerű elemekből!
+             Legyen: NevText, AllapotText, javító- és mégse-gomb.
+             Kattintás: Click="Javit_Click" és Click="Megse_Click". -->
+
+        <Border Background="White"
+                CornerRadius="10"
+                BorderBrush="#E2E8F0"
+                BorderThickness="1"
+                Padding="22">
+            <StackPanel>
+                <Border Background="#d4ebff"
+                CornerRadius="10"
+                Padding="11"
+                Margin="0,0,0,16">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel>
+                            <TextBlock Text="NÉV" Foreground="#1d65a8" FontWeight="Bold" />
+                            <TextBlock x:Name="TextNev" Text="Valami" FontSize="24" FontWeight="Bold" />
+                            <TextBlock x:Name="TextTipus" Text="Autó" Foreground="#50667a" />
+                        </StackPanel>
+
+                        <TextBlock Grid.Column="1" x:Name="TextIkon" Text="car" VerticalAlignment="Center" FontSize="40" FontWeight="Bold" />
+                    </Grid>
+                </Border>
+
+                <Grid Margin="0,0,0,12">
+                    <ProgressBar x:Name="ProgressAllapot" Minimum="0" Maximum="100" Value="50" Height="24"
+                                 Background="#e8e8e8"
+                                 Foreground="#38d973"/>
+
+                    <TextBlock Margin="2,0,0,0" Text="Állapot" Foreground="White" VerticalAlignment="Center" FontWeight="Bold" HorizontalAlignment="Center"/>
+                    <TextBlock Margin="0,2,0,0" Text="Állapot" Foreground="White" VerticalAlignment="Center" FontWeight="Bold" HorizontalAlignment="Center"/>
+                    <TextBlock Margin="0,0,2,0" Text="Állapot" Foreground="White" VerticalAlignment="Center" FontWeight="Bold" HorizontalAlignment="Center"/>
+                    <TextBlock Margin="0,0,0,2" Text="Állapot" Foreground="White" VerticalAlignment="Center" FontWeight="Bold" HorizontalAlignment="Center"/>
+
+                    <TextBlock Text="Állapot"
+                               VerticalAlignment="Center"
+                               FontWeight="Bold"
+                               HorizontalAlignment="Center"/>
+                </Grid>
+
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="8" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                    <Button Grid.Column="0" BorderThickness="0" Background="#fcc442" Padding="0,16"
+                            Click="Javit_Click">
+                        <TextBlock Text="🔧 Javítás" Foreground="White" FontSize="14" />
+                    </Button>
+
+                    <Button Grid.Column="2" BorderThickness="0" Background="#fc6442" Padding="0,16"
+                            Click="Megse_Click">
+                        <TextBlock Text="❌ Mégse" Foreground="White" FontSize="14" />
+                    </Button>
+                </Grid>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>

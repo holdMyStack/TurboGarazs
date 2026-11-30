@@ -1,0 +1,100 @@
+<Window x:Class="TurboGarazs.AdatlapWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Jármű adatlap" Width="460" Height="445"
+        Background="#F1F5F9" WindowStartupLocation="CenterOwner">
+    <Grid Margin="24">
+        <!-- 4. feladat: készíts szép adatlapot egyszerű elemekből!
+             Segítség: Border, StackPanel, TextBlock, Button.
+             Kellenek: NevText, TipusText, SebessegText, AllapotText, PontText.
+             A bezáró gomb Click="Bezar_Click" legyen. -->
+        <Border Background="White"
+                CornerRadius="10"
+                BorderBrush="#E2E8F0"
+                BorderThickness="1"
+                Padding="22">
+            <StackPanel>
+                <Border Background="#d4ebff"
+                        CornerRadius="10"
+                        Padding="11"
+                        Margin="0,0,0,16">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel>
+                            <TextBlock Text="NÉV" Foreground="#1d65a8" FontWeight="Bold" />
+                            <TextBlock x:Name="TextNev" Text="Valami" FontSize="24" FontWeight="Bold" />
+                            <TextBlock x:Name="TextTipus" Text="Autó" Foreground="#50667a" />
+                        </StackPanel>
+
+                        <TextBlock Grid.Column="1" x:Name="TextIkon" Text="car" VerticalAlignment="Center" FontSize="40" FontWeight="Bold" />
+                    </Grid>
+                </Border>
+
+                <Grid Margin="0,0,0,4">
+                    <ProgressBar x:Name="ProgressAllapot" Minimum="0" Maximum="100" Value="50" Height="24"
+                                 Background="#e8e8e8"
+                                 Foreground="#38d973"/>
+
+                    <TextBlock Margin="2,0,0,0" Text="Állapot" Foreground="White" VerticalAlignment="Center" FontWeight="Bold" HorizontalAlignment="Center"/>
+                    <TextBlock Margin="0,2,0,0" Text="Állapot" Foreground="White" VerticalAlignment="Center" FontWeight="Bold" HorizontalAlignment="Center"/>
+                    <TextBlock Margin="0,0,2,0" Text="Állapot" Foreground="White" VerticalAlignment="Center" FontWeight="Bold" HorizontalAlignment="Center"/>
+                    <TextBlock Margin="0,0,0,2" Text="Állapot" Foreground="White" VerticalAlignment="Center" FontWeight="Bold" HorizontalAlignment="Center"/>
+
+                    <TextBlock Text="Állapot"
+                               VerticalAlignment="Center"
+                               FontWeight="Bold"
+                               HorizontalAlignment="Center"/>
+                </Grid>
+
+                <Grid Margin="0,0,0,12">
+                    <ProgressBar x:Name="ProgressPontszam" Minimum="0" Maximum="100" Value="50" Height="24"
+                                 Background="#e8e8e8"
+                                 Foreground="#ffaa3b"/>
+
+                    <TextBlock Margin="2,0,0,0" Text="Pontszám" Foreground="White" VerticalAlignment="Center" FontWeight="Bold" HorizontalAlignment="Center"/>
+                    <TextBlock Margin="0,2,0,0" Text="Pontszám" Foreground="White" VerticalAlignment="Center" FontWeight="Bold" HorizontalAlignment="Center"/>
+                    <TextBlock Margin="0,0,2,0" Text="Pontszám" Foreground="White" VerticalAlignment="Center" FontWeight="Bold" HorizontalAlignment="Center"/>
+                    <TextBlock Margin="0,0,0,2" Text="Pontszám" Foreground="White" VerticalAlignment="Center" FontWeight="Bold" HorizontalAlignment="Center"/>
+
+                    <TextBlock Text="Pontszám" 
+                               VerticalAlignment="Center"
+                               FontWeight="Bold"
+                               HorizontalAlignment="Center"/>
+                </Grid>
+
+                <Grid Margin="0,0,0,32">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="4" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="4" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Grid.Row="0" Grid.Column="0" Text="SEBESSÉG:" Foreground="#1d65a8" FontWeight="Bold" />
+                    <TextBlock Grid.Row="0" Grid.Column="1" x:Name="TextSebesseg" Text="150km/h" FontWeight="Bold" HorizontalAlignment="Right" />
+
+                    <TextBlock Grid.Row="2" Grid.Column="0" Text="ÁLLAPOT:" Foreground="#1d65a8" FontWeight="Bold" />
+                    <TextBlock Grid.Row="2" Grid.Column="1" x:Name="TextAllapot" Text="50/100" FontWeight="Bold" HorizontalAlignment="Right" />
+
+                    <TextBlock Grid.Row="4" Grid.Column="0" Text="PONTSZÁM:" Foreground="#1d65a8" FontWeight="Bold" />
+                    <TextBlock Grid.Row="4" Grid.Column="1" x:Name="TextPontszam" Text="0/100" FontWeight="Bold" HorizontalAlignment="Right" />
+                </Grid>
+
+                <Button Background="#fc6442" BorderThickness="0" Padding="0,18"
+                        Click="Bezar_Click">
+                    <TextBlock Text="❌ Bezárás" Foreground="White" FontWeight="Bold" FontSize="14" />
+                </Button>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>
